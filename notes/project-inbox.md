@@ -23,16 +23,16 @@ Briefs planned in the Claude project and approved by Matt. The runner reads this
    - Explain in a short paragraph how a part tells IVA it is spinning: `IvaSpinRadPerSec`, `IvaSpinFrame` and `IvaSpinAngleDeg`. Source: the header comment of `RingSpin.cs`.
    - Correct the rule that says "Fixed interiors only for now; a spinning ring interior is separate work". Keep the advice not to rotate a fixed interior against its hull.
 3. `STATUS.md`: under "In progress", replace the "Ring interior" line that says it is held on `iva-ring`. It was merged in 12531d4 and has not been built in Unity from `main` or flown from `main` since, as far as the repo shows.
-4. `CHANGES.md`: add one bullet for ring interiors under 1.0.0. **Matt's PC had an uncommitted edit to this file on 24 December.** If the gate lists it as other work in progress, leave the file alone and put the proposed bullet in `notes/runner-next.md` instead. That still counts as finished.
+4. `CHANGES.md`: add one bullet for ring interiors under 1.0.0. If the gate lists this file as other work in progress, leave the file alone and put the proposed bullet in `notes/runner-next.md` instead. That still counts as finished.
 
-**Leave out.** The turning hub drum, `[Movement] HubDrumSpin` and floating from the hub into a tunnel. They are on the local branch `iva-ring-hubsplit`, not on `main`.
+**Leave out.** Anything that is not in the code on `main`, including planned or prototype hub work.
 
 **Done when**
 - Every key in `JsonKeys` has a row in the README key table, and nothing in the table is missing from the code.
 - Every ring and ladder marker named in the docs appears in `FreeMove.cs`.
 - `git diff --stat` shows only `.md` files.
-- `HubDrumSpin` appears nowhere in the changed docs.
+- Every setting, key and marker named in the changed docs exists in the code on `main`.
 
-**Do not run `build-mod.ps1` for this item.** Nothing compiled changes, and a build from `main` writes to `mods\__Testing\IVA`, the same folder that holds the hub test build when it is installed for the Space Parts playtests.
+**Do not build the mod for this item.** Nothing compiled changes, and a build would replace whichever IVA build is installed for testing.
 
 **For Matt to fly.** Nothing.
