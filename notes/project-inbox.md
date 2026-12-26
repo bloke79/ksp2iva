@@ -36,3 +36,27 @@ Briefs planned in the Claude project and approved by Matt. The runner reads this
 **Do not build the mod for this item.** Nothing compiled changes, and a build would replace whichever IVA build is installed for testing.
 
 **For Matt to fly.** Nothing.
+
+## IVA-002: Move to KSP2 Redux 26w47a
+
+**Why.** The mod is built for 26w43b (Unity 6000.6.0f1). The current beta snapshot, 26w47a, uses Unity 6000.6.8f1. A 26w43b build has loaded and run on 26w47a, but a release should be built and checked on the version it says it supports.
+
+**Type.** Toolchain, version references and a clean build. No new feature, no change to interiors, markers or settings, and no version bump.
+
+**What to do**
+1. Read the `Version Info:` and `Initialize engine version:` lines in the current game log. If the game has moved past 26w47a, use that version throughout. If the matching Unity editor or SDK template isn't available, park the item and name what is missing.
+2. Compile `Code/*.cs` against the installed game's own assemblies as well as the SDK project, following `notes/2026-10-31-26w43b-api-diff.md`. The usual check only sees the SDK project's copy. Write the result to a new `notes/` file, and put any wrong assumption in `notes/api-corrections.md`.
+3. Make a new SDK project from the matching template beside the current one. Keep the current one unchanged for going back, and update `unityProject` and `unityVersion` in `mod.config.json`. Merging this item approves the SDK tool and Unity downloading the packages that template needs, and nothing else.
+4. Go through the hand fixes listed in `CLAUDE.md` under "26w43 SDK fixes". Apply only those the new template still needs, and use its real SDK package instead of the patched copy if it builds.
+5. Run **IVA > Set Up Interiors** and build with the new Unity version. Check that every interior in the catalogue is in the bundle and that the shader compiles.
+6. Check for a key clash: 26w46a moved the game's mute shortcuts to Numpad Divide and Numpad Multiply, which the alignment tool uses for scale. Report whether both fire in IVA and suggest a fix. Don't change the keys in this item.
+7. Update the supported version in `README.md`, `CLAUDE.md`, `STATUS.md`, `BACKLOG.md` (section 5) and `mod.config.json`, and add a line to `CHANGES.md`. Leave dated notes alone.
+
+**Don't replace the installed build.** If the installed IVA isn't a build from `main`, or hasn't been flown yet, keep the new build out of the game folder and say where it is.
+
+**Done when**
+- The build log shows the new Unity version and no errors, and the compile against the installed game is clean.
+- No supported-version line in the files above still says 26w43b or 6000.6.0f1.
+- `notes/runner-next.md` says how to go back to the old project.
+
+**For Matt to fly.** One stock pod: enter IVA, look through each window view, unbuckle, open a locker, go through a hatch, leave IVA. Then a lander on the pad: unbuckle and walk.
